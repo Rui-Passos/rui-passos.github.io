@@ -22,11 +22,11 @@ export function Hero() {
           {...fade(0.25)}
           className="text-[clamp(64px,10vw,130px)] font-extrabold leading-[0.9] tracking-[-0.04em]"
         >
-          Front<span className="text-accent">-</span>end
+          OutSystems
+          <br />
+          <span className="text-accent">&amp;</span> Web
           <br />
           <span className="text-outline">Developer</span>
-          <br />
-          <span className="text-accent">&amp;</span> Designer
         </motion.h1>
       </div>
 
@@ -36,9 +36,9 @@ export function Hero() {
         className="flex flex-col md:flex-row justify-between items-start md:items-end pt-12 mt-12 border-t border-white/[0.07] gap-8"
       >
         <p className="font-mono text-[13px] text-muted leading-[1.9] max-w-xs">
-          Building websites
+          Junior developer. OutSystems Associate
           <br />
-          from first sketch to live deploy.
+          Developer (O11), plus React and TypeScript.
           <br />
           <span className="text-white">Former NOC Analyst at Trustly.</span>
         </p>

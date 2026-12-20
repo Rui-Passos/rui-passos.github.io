@@ -1,14 +1,14 @@
 import { motion } from 'framer-motion'
 
 const skills = [
-  { name: 'HTML / CSS', level: 4 },
-  { name: 'JavaScript', level: 3 },
-  { name: 'Python / FastAPI', level: 3 },
-  { name: 'Supabase', level: 3 },
-  { name: 'Figma', level: 2 },
-  { name: 'React', level: 2 },
-  { name: 'Vercel / Netlify', level: 4 },
-  { name: 'Datadog / Ops', level: 4 },
+  'OutSystems 11 (Reactive Web)',
+  'Data modelling & SQL',
+  'React / TypeScript',
+  'HTML / CSS / JavaScript',
+  'Supabase / PostgreSQL',
+  'REST APIs (Python / FastAPI)',
+  'Git / GitHub',
+  'Monitoring & incident analysis (Datadog)',
 ]
 
 export function About() {
@@ -25,30 +25,32 @@ export function About() {
         {/* Text */}
         <div>
           <h2 className="text-[clamp(28px,3.5vw,48px)] font-bold tracking-[-0.02em] leading-[1.2] mb-12">
-            I design and build websites that{' '}
-            <em className="not-italic text-accent">actually ship.</em>
+            From keeping a payments platform running to{' '}
+            <em className="not-italic text-accent">building the apps.</em>
           </h2>
           <p className="font-mono text-[13px] text-muted leading-[2]">
-            I'm <span className="text-white">Rui Passos</span>, a front-end
-            developer and web designer based in{' '}
-            <span className="text-white">Lisbon</span>.
+            I'm <span className="text-white">Rui Passos</span>, a junior
+            developer based in <span className="text-white">Lisbon</span>,
+            moving from IT operations into development, with a focus on{' '}
+            <span className="text-white">OutSystems</span> and web.
             <br />
             <br />
-            I take projects from idea to production — handling design,
-            development and content management end-to-end. Some of the projects
-            below are client work, others are things I build to learn.
+            I did a 7-month OutSystems bootcamp at Trusted School and hold the{' '}
+            <span className="text-white">Associate Developer (O11)</span>{' '}
+            certification. I'm now building SurfSchool, a booking app in
+            OutSystems 11, to practise data modelling, business rules and
+            integrations properly.
             <br />
             <br />
-            Until September 2026 I worked as a{' '}
-            <span className="text-white">NOC Analyst at Trustly</span>,
-            monitoring critical financial infrastructure. That background means I
-            take reliability, documentation and attention to detail seriously —
-            in ops and in code.
+            Until September 2026 I was a{' '}
+            <span className="text-white">NOC Analyst at Trustly</span>, an open
+            banking fintech, monitoring APIs and transaction flows and
+            investigating incidents with SQL and Datadog. That taught me to
+            read logs, follow runbooks and document what I find.
             <br />
             <br />
-            Currently deepening <span className="text-white">React</span> and{' '}
-            <span className="text-white">TypeScript</span> and actively looking
-            for the next step into full-time web development.
+            Looking for my first developer role in a team where I can learn
+            and contribute. Hybrid or remote, Greater Lisbon.
           </p>
         </div>
 
@@ -56,26 +58,16 @@ export function About() {
         <div>
           {skills.map((skill, i) => (
             <motion.div
-              key={skill.name}
+              key={skill}
               initial={{ opacity: 0, x: 16 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.06 }}
-              className="flex justify-between items-center py-4 border-b border-white/[0.07]"
+              className="py-4 border-b border-white/[0.07]"
             >
               <span className="font-mono text-[11px] text-muted tracking-widest uppercase">
-                {skill.name}
+                {skill}
               </span>
-              <div className="flex gap-1.5">
-                {Array.from({ length: 5 }).map((_, j) => (
-                  <div
-                    key={j}
-                    className={`w-1.5 h-1.5 rounded-full ${
-                      j < skill.level ? 'bg-accent' : 'bg-white/[0.13]'
-                    }`}
-                  />
-                ))}
-              </div>
             </motion.div>
           ))}
         </div>

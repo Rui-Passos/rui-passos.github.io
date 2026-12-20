@@ -38,9 +38,9 @@ export function Projects() {
             {/* Right: content */}
             <div>
               <h2 className="text-[clamp(36px,5vw,72px)] font-extrabold tracking-[-0.03em] leading-[0.95] mb-6">
-                {project.liveUrl || project.githubUrl ? (
+                {project.liveUrl || project.githubUrl || project.links ? (
                   <a
-                    href={project.liveUrl ?? project.githubUrl}
+                    href={project.liveUrl ?? project.githubUrl ?? project.links?.[0].url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-accent transition-colors duration-300"
@@ -60,7 +60,36 @@ export function Projects() {
                 {project.description}
               </p>
 
-              <div className="flex gap-6">
+              {project.highlights && (
+                <div className="max-w-xl mb-8">
+                  <p className="font-mono text-[10px] text-accent tracking-[0.2em] uppercase mb-4">
+                    {project.highlightsLabel ?? 'Highlights'}
+                  </p>
+                  <ul className="flex flex-col gap-3">
+                    {project.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="font-mono text-[12px] text-muted leading-[1.8] pl-5 relative before:content-['—'] before:absolute before:left-0 before:text-white/[0.25]"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div className="flex gap-x-6 gap-y-4 flex-wrap">
+                {project.links?.map((link) => (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-[11px] text-white tracking-widest border-b border-white/[0.07] pb-1 inline-flex items-center gap-2.5 hover:text-accent hover:border-accent transition-all duration-200 hover:gap-4"
+                  >
+                    {link.label} →
+                  </a>
+                ))}
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}

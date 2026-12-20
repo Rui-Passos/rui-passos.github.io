@@ -10,7 +10,7 @@ export function Navbar() {
 
       <div className="flex items-center gap-10">
         <ul className="hidden md:flex gap-8 list-none">
-          {['work', 'about', 'contact'].map((link) => (
+          {['work', 'about', 'experience', 'contact'].map((link) => (
             <li key={link}>
               <a
                 href={`#${link}`}
